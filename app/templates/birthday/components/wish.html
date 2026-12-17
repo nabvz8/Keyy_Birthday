@@ -1,0 +1,38 @@
+{% from "macros/illustrations.html" import floral_sprig, wish_cake_svg %}
+
+<section id="make-a-wish" class="dearly-section dearly-wish" aria-label="Make A Wish">
+  {{ floral_sprig("floral-ornament floral-ornament--tl") }}
+  {{ floral_sprig("floral-ornament floral-ornament--br") }}
+
+  <div class="dearly-container dearly-container--narrow">
+    <div class="wish-stage">
+      <p class="dearly-eyebrow">Make A Wish</p>
+
+      <div id="wish-cake-wrap" class="wish-cake-wrap">
+        {{ wish_cake_svg() }}
+      </div>
+
+      <h2 class="wish-prompt">Close your eyes and make a wish.</h2>
+      <p class="wish-subcopy">Take a quiet breath, hold your favorite dream close, then blow out the candles.</p>
+
+      <div class="wish-actions">
+        <button id="blow-candle-btn" type="button" class="dearly-btn">
+          <i data-lucide="wind" class="dearly-icon" aria-hidden="true"></i>
+          <span>Blow The Candle</span>
+        </button>
+      </div>
+
+      <div id="wish-final-card" class="wish-final-card" hidden>
+        <p id="wish-final-message" class="wish-final-message">
+          May all your wishes come true.
+        </p>
+        <p class="wish-final-note">
+          Happy Birthday, {{ birthday.recipient_name }}. Thank you for being wonderfully you.
+        </p>
+        <button id="relight-candle-btn" type="button" class="dearly-link-btn">
+          Light the candles again
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

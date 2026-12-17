@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "macros/illustrations.html" import floral_sprig, floral_divider %}
+
+{% block title %}Something Went Wrong — Dearly{% endblock %}
+
+{% block content %}
+<main class="dearly-shell dearly-error">
+  {{ floral_sprig("floral-ornament floral-ornament--tl") }}
+  {{ floral_sprig("floral-ornament floral-ornament--br") }}
+
+  <section class="dearly-card">
+    <div class="dearly-brand-mark" aria-hidden="true">
+      <i data-lucide="sparkles" class="dearly-icon"></i>
+    </div>
+    <p class="dearly-eyebrow">500</p>
+    <h1 class="dearly-subheading">A Momentary Hiccup</h1>
+    {{ floral_divider() }}
+    <p class="dearly-lead">
+      Something unexpected happened while preparing this page. Please refresh again in a moment.
+    </p>
+    <a class="dearly-btn dearly-btn--soft" href="{{ url_for('birthday.landing') }}">
+      <i data-lucide="arrow-left" class="dearly-icon" aria-hidden="true"></i>
+      <span>Return to Dearly</span>
+    </a>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "macros/illustrations.html" import floral_sprig, floral_divider %}
+
+{% block title %}Dearly Studio — Masuk{% endblock %}
+
+{% block head_extra %}
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/studio.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="dearly-shell">
+  {{ floral_sprig("floral-ornament floral-ornament--tl") }}
+  {{ floral_sprig("floral-ornament floral-ornament--br") }}
+
+  <section class="dearly-card">
+    <div class="dearly-brand-mark" aria-hidden="true">
+      <i data-lucide="lock" class="dearly-icon"></i>
+    </div>
+    <p class="dearly-eyebrow">Dearly Studio</p>
+    <h1 class="dearly-subheading">Ruang Edit Pribadi</h1>
+    {{ floral_divider() }}
+    <p class="dearly-lead" style="margin-bottom: 1rem;">
+      Masukkan passcode dari file <code>.env</code> untuk mengelola ucapan, foto galeri, surat, dan lagu.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="studio-alerts" style="text-align: left;">
+        {% for category, message in messages %}
+        <div class="studio-alert studio-alert--{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" class="studio-login-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="studio-field">
+        <label for="studio-password">Passcode Studio</label>
+        <input
+          id="studio-password"
+          name="password"
+          type="password"
+          class="studio-input"
+          placeholder="Masukkan passcode..."
+          autocomplete="current-password"
+          required
+          autofocus
+        >
+      </div>
+      <button type="submit" class="dearly-btn" style="width: 100%;" {% if password_missing %}disabled{% endif %}>
+        <i data-lucide="key-round" class="dearly-icon" aria-hidden="true"></i>
+        <span>Masuk ke Studio</span>
+      </button>
+    </form>
+  </section>
+</main>
+{% endblock %}

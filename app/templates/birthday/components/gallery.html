@@ -1,0 +1,75 @@
+{% from "macros/illustrations.html" import floral_divider %}
+
+<section id="memory-gallery" class="dearly-section dearly-gallery" aria-label="Memory Gallery">
+  <div class="dearly-container">
+    <p class="dearly-eyebrow">Memory Gallery</p>
+    <h2 class="dearly-subheading">Little Moments We Treasure</h2>
+    <p class="dearly-lead">
+      A few snapshots that remind me how lucky the world is to have you in it.
+    </p>
+    {{ floral_divider() }}
+
+    {% if photos %}
+    <div class="dearly-gallery-grid" data-count="{{ photos|length }}">
+      {% for photo in photos %}
+      <figure class="polaroid-card" data-photo-index="{{ loop.index0 }}">
+        <button
+          type="button"
+          class="polaroid-trigger"
+          data-lightbox-open="{{ loop.index0 }}"
+          data-photo-src="{{ media_url(photo.image_path) }}"
+          data-photo-caption="{{ photo.caption or '' }}"
+          aria-label="View memory photo {{ loop.index }}"
+        >
+          <div class="polaroid-photo-wrap">
+            <img
+              src="{{ media_url(photo.image_path) }}"
+              alt="{{ photo.caption or ('Memory ' ~ loop.index) }}"
+              loading="lazy"
+            >
+          </div>
+          <figcaption class="polaroid-caption">
+            {{ photo.caption or ('Moment #' ~ loop.index) }}
+          </figcaption>
+        </button>
+      </figure>
+      {% endfor %}
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div
+      id="gallery-lightbox"
+      class="dearly-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-label="Photo lightbox preview"
+    >
+      <div class="lightbox-dialog">
+        <button id="lightbox-close" type="button" class="lightbox-close" aria-label="Close photo preview">
+          <i data-lucide="x" class="dearly-icon" aria-hidden="true"></i>
+        </button>
+
+        {% if photos|length > 1 %}
+        <button id="lightbox-prev" type="button" class="lightbox-nav lightbox-nav--prev" aria-label="Previous photo">
+          <i data-lucide="chevron-left" class="dearly-icon" aria-hidden="true"></i>
+        </button>
+        <button id="lightbox-next" type="button" class="lightbox-nav lightbox-nav--next" aria-label="Next photo">
+          <i data-lucide="chevron-right" class="dearly-icon" aria-hidden="true"></i>
+        </button>
+        {% endif %}
+
+        <div class="lightbox-image-frame">
+          <img id="lightbox-img" src="" alt="">
+        </div>
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <p id="lightbox-counter" class="lightbox-counter"></p>
+      </div>
+    </div>
+    {% else %}
+    <div class="gallery-empty">
+      <p class="dearly-muted">Every memory with you is already kept close to the heart.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>

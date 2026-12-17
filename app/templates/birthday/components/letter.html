@@ -1,0 +1,56 @@
+{% from "macros/illustrations.html" import floral_divider, envelope_svg %}
+
+<section id="personal-letter" class="dearly-section dearly-letter" aria-label="Personal Letter">
+  <div class="dearly-container dearly-container--narrow">
+    <p class="dearly-eyebrow">Personal Letter</p>
+    <h2 class="dearly-subheading">Words Kept Just for You</h2>
+    {{ floral_divider() }}
+
+    <div class="letter-stage">
+      <div id="letter-envelope-card" class="letter-envelope-card">
+        <div class="letter-envelope-illustration">
+          {{ envelope_svg(
+            svg_id="letter-envelope",
+            css_class="opening-envelope-svg",
+            flap_id="letter-envelope-flap",
+            seal_id="letter-wax-seal",
+            card_id="letter-envelope-card-sheet"
+          ) }}
+        </div>
+        <p class="letter-envelope-hint">A quiet note written for your special day.</p>
+        <button id="open-letter-btn" type="button" class="dearly-btn">
+          <i data-lucide="mail-open" class="dearly-icon" aria-hidden="true"></i>
+          <span>Open My Letter</span>
+        </button>
+      </div>
+
+      <article id="letter-paper" class="letter-paper" hidden>
+        <header class="letter-paper-header">
+          <p class="letter-salutation">Dearest {{ birthday.recipient_name }},</p>
+          {% if birthday.formatted_date %}
+          <span class="letter-date">{{ birthday.formatted_date }}</span>
+          {% endif %}
+        </header>
+
+        <div class="letter-body">
+          {% if birthday.letter_paragraphs %}
+            {% for paragraph in birthday.letter_paragraphs %}
+            <p class="dearly-letter-paragraph">{{ paragraph }}</p>
+            {% endfor %}
+          {% else %}
+            <p class="dearly-letter-paragraph">
+              Wishing you the softest, happiest birthday filled with everything you love most.
+            </p>
+          {% endif %}
+        </div>
+
+        {% if birthday.sender_name %}
+        <footer class="letter-signature-block">
+          <p class="letter-closing-label">Always,</p>
+          <p class="dearly-signature">With love, {{ birthday.sender_name }}</p>
+        </footer>
+        {% endif %}
+      </article>
+    </div>
+  </div>
+</section>

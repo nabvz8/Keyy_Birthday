@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: dearly-birthday
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: flask db upgrade && gunicorn --config gunicorn.conf.py run:app
+    healthCheckPath: /health
+    disk:
+      name: dearly-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_APP
+        value: run.py
+      - key: SECRET_KEY
+        generateValue: true
+      - key: STUDIO_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        value: sqlite:////var/data/dearly.db
+      - key: UPLOAD_FOLDER
+        value: /var/data/uploads
+      - key: APP_BASE_URL
+        value: https://your-domain.com
+      - key: TRUST_PROXY_COUNT
+        value: "1"
+      - key: ENFORCE_HTTPS
+        value: "true"

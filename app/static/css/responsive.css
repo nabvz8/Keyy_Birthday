@@ -1,0 +1,81 @@
+/* ==========================================================================
+   Dearly — Mobile-First Responsive Breakpoints
+   ========================================================================== */
+
+/* Small Mobile Adjustments (< 480px) */
+@media (max-width: 479px) {
+  .lightbox-close {
+    top: 10px;
+    right: 10px;
+  }
+
+  .lightbox-nav--prev {
+    left: 10px;
+  }
+
+  .lightbox-nav--next {
+    right: 10px;
+  }
+
+  .music-toggle-label {
+    display: none;
+  }
+
+  .music-toggle {
+    padding: 0.6rem 0.85rem;
+  }
+}
+
+/* Tablet (>= 640px) */
+@media (min-width: 640px) {
+  .dearly-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem;
+  }
+
+  .dearly-gallery-grid[data-count="1"] {
+    grid-template-columns: minmax(0, 360px);
+    justify-content: center;
+  }
+}
+
+/* Desktop (>= 960px) */
+@media (min-width: 960px) {
+  .hero-layout--with-cover {
+    grid-template-columns: 1.15fr 0.85fr;
+    text-align: left;
+    gap: 3.5rem;
+  }
+
+  .hero-layout--with-cover .hero-copy {
+    justify-self: start;
+  }
+
+  .hero-layout--with-cover .dearly-lead {
+    margin-left: 0;
+  }
+
+  .hero-layout--with-cover .dearly-eyebrow::before {
+    display: none;
+  }
+
+  .dearly-gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+
+  .dearly-gallery-grid[data-count="2"] {
+    grid-template-columns: repeat(2, minmax(0, 340px));
+    justify-content: center;
+  }
+
+  .dearly-gallery-grid[data-count="4"] {
+    grid-template-columns: repeat(2, minmax(0, 360px));
+    justify-content: center;
+  }
+
+  .music-toggle {
+    right: 1.75rem;
+    bottom: 1.75rem;
+  }
+}

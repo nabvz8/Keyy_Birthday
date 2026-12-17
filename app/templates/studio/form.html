@@ -1,0 +1,473 @@
+{% extends "base.html" %}
+
+{% block title %}
+  {% if mode == 'edit' %}Edit {{ birthday.recipient_name }} — Dearly Studio{% else %}Buat Hadiah Baru — Dearly Studio{% endif %}
+{% endblock %}
+
+{% block head_extra %}
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/studio.css') }}">
+{% endblock %}
+
+{% block body_attrs %}class="studio-body"{% endblock %}
+
+{% block content %}
+<header class="studio-topbar">
+  <div class="studio-topbar-inner">
+    <a href="{{ url_for('studio.dashboard') }}" class="studio-brand">
+      <span class="studio-brand-title">Dearly</span>
+      <span class="studio-brand-pill">Studio</span>
+    </a>
+    <div class="studio-topbar-actions">
+      <a href="{{ url_for('studio.dashboard') }}" class="studio-btn studio-btn--soft">
+        <i data-lucide="arrow-left" class="dearly-icon" aria-hidden="true"></i>
+        <span>Kembali ke Daftar</span>
+      </a>
+      {% if mode == 'edit' and birthday and birthday.is_active %}
+      <a href="{{ url_for('birthday.show_birthday', slug=birthday.slug) }}" target="_blank" rel="noopener" class="studio-btn studio-btn--soft">
+        <i data-lucide="external-link" class="dearly-icon" aria-hidden="true"></i>
+        <span>Buka Preview</span>
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<main class="studio-main">
+  <div class="studio-header">
+    <div>
+      <h1>{% if mode == 'edit' %}Edit Hadiah untuk {{ birthday.recipient_name }}{% else %}Buat Halaman Ulang Tahun Baru{% endif %}</h1>
+      <p>Semua foto yang diunggah otomatis diperbaiki orientasinya dan dioptimasi ke format WebP.</p>
+    </div>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="studio-alerts">
+      {% for category, message in messages %}
+      <div class="studio-alert studio-alert--{{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% endwith %}
+
+  {% if mode == 'edit' and share_url %}
+  <div class="studio-share-banner">
+    <div style="min-width: 0; flex: 1;">
+      <p class="studio-share-banner-label">Link Unik untuk Dibagikan ke Penerima</p>
+      <div class="studio-link-text" style="margin-top: 0.25rem;">{{ share_url }}</div>
+    </div>
+    <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
+      <button type="button" class="studio-btn studio-btn--soft" data-copy-link="{{ share_url }}">
+        <i data-lucide="copy" class="dearly-icon" aria-hidden="true"></i>
+        <span data-copy-label>Salin Link</span>
+      </button>
+      {% if birthday.is_active %}
+      <a href="{{ url_for('birthday.show_birthday', slug=birthday.slug) }}" target="_blank" rel="noopener" class="studio-btn">
+        <i data-lucide="eye" class="dearly-icon" aria-hidden="true"></i>
+        <span>Lihat Halaman</span>
+      </a>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  <form
+    id="studio-editor-form"
+    method="post"
+    enctype="multipart/form-data"
+  >
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="theme" value="{{ form_values.get('theme', 'romantic') }}">
+
+    <!-- 1. Informasi Utama -->
+    <section class="studio-panel">
+      <h2 class="studio-panel-title">1. Informasi Utama & Ucapan</h2>
+      <p class="studio-panel-desc">Tampil di bagian pembuka Birthday Hero, header surat, dan pesan penutup.</p>
+
+      <div class="studio-form-grid studio-form-grid--2">
+        <div class="studio-field">
+          <label for="recipient_name">Nama Penerima *</label>
+          <input
+            id="recipient_name"
+            name="recipient_name"
+            type="text"
+            class="studio-input"
+            maxlength="100"
+            required
+            placeholder="Misalnya: Keyy"
+            value="{{ form_values.get('recipient_name', '') }}"
+          >
+        </div>
+
+        <div class="studio-field">
+          <label for="sender_name">Nama Pengirim (Tanda Tangan)</label>
+          <input
+            id="sender_name"
+            name="sender_name"
+            type="text"
+            class="studio-input"
+            maxlength="100"
+            placeholder="Misalnya: Ardian / Yours Always"
+            value="{{ form_values.get('sender_name', '') }}"
+          >
+        </div>
+
+        <div class="studio-field">
+          <label for="birthday_date">Tanggal Ulang Tahun</label>
+          <input
+            id="birthday_date"
+            name="birthday_date"
+            type="date"
+            class="studio-input"
+            value="{{ form_values.get('birthday_date', '') }}"
+          >
+        </div>
+
+        <div class="studio-field">
+          <label for="greeting_title">Judul Ucapan (Opsional)</label>
+          <input
+            id="greeting_title"
+            name="greeting_title"
+            type="text"
+            class="studio-input"
+            maxlength="150"
+            placeholder="Kosongkan untuk otomatis: Happy Birthday, [Nama]!"
+            value="{{ form_values.get('greeting_title', '') }}"
+          >
+        </div>
+      </div>
+
+      <div class="studio-field" style="margin-top: 1.1rem;">
+        <label for="greeting_message">Pesan Singkat di Hero</label>
+        <textarea
+          id="greeting_message"
+          name="greeting_message"
+          rows="3"
+          class="studio-textarea"
+          placeholder="Ucapan hangat singkat yang langsung menyapa saat kejutan dibuka..."
+        >{{ form_values.get('greeting_message', '') }}</textarea>
+      </div>
+
+      <div class="studio-checkbox-row" style="margin-top: 1.1rem;">
+        <input
+          id="is_active"
+          name="is_active"
+          type="checkbox"
+          {% if form_values.get('is_active', True) %}checked{% endif %}
+        >
+        <label for="is_active" style="margin: 0; cursor: pointer;">
+          <strong>Halaman aktif</strong> — jika dimatikan, link publik akan menampilkan halaman 404.
+        </label>
+      </div>
+    </section>
+
+    <!-- 2. Surat Personal -->
+    <section class="studio-panel">
+      <h2 class="studio-panel-title">2. Surat Personal</h2>
+      <p class="studio-panel-desc">
+        Salam pembuka (<em>Dearest [Nama],</em>) dan tanda tangan (<em>With love, [Pengirim]</em>) sudah dibuat otomatis.
+        Tekan Enter 2× untuk membuat paragraf baru agar muncul bergantian secara halus.
+      </p>
+
+      <div class="studio-field">
+        <label for="letter_content">Isi Surat</label>
+        <textarea
+          id="letter_content"
+          name="letter_content"
+          rows="8"
+          class="studio-textarea"
+          placeholder="Tulis surat personal Anda di sini..."
+        >{{ form_values.get('letter_content', '') }}</textarea>
+      </div>
+    </section>
+
+    <!-- 3. Foto Cover & Lagu Latar -->
+    <section class="studio-panel">
+      <h2 class="studio-panel-title">3. Foto Cover & Lagu Latar</h2>
+      <p class="studio-panel-desc">Keduanya opsional. Lagu akan mulai mengalun lembut setelah penerima menekan tombol pembuka.</p>
+
+      <div class="studio-media-split">
+        <!-- Cover Image -->
+        <div class="studio-media-box">
+          <strong>Foto Cover Hero (Opsional · Rasio 4:5)</strong>
+          <input id="cover_crop" name="cover_crop" type="hidden" value="">
+          <div style="display: flex; align-items: flex-end; gap: 0.9rem; flex-wrap: wrap;">
+            <div class="studio-cover-preview-wrap">
+              {% if birthday and birthday.cover_image %}
+              <img
+                id="cover-preview-img"
+                src="{{ media_url(birthday.cover_image) }}"
+                data-original-src="{{ media_url(birthday.cover_image) }}"
+                alt="Preview cover"
+              >
+              <span id="cover-preview-placeholder" hidden>Belum ada cover</span>
+              {% else %}
+              <img id="cover-preview-img" src="" data-original-src="" alt="Preview cover" hidden>
+              <span id="cover-preview-placeholder" style="font-size: 0.82rem; padding: 0.5rem; text-align: center;">Belum ada foto cover</span>
+              {% endif %}
+            </div>
+            <button
+              id="crop-cover-btn"
+              type="button"
+              class="studio-btn studio-btn--soft"
+              {% if not (birthday and birthday.cover_image) %}hidden{% endif %}
+            >
+              <i data-lucide="crop" class="dearly-icon" aria-hidden="true"></i>
+              <span>Atur Crop (4:5)</span>
+            </button>
+          </div>
+
+          <div class="studio-field">
+            <label for="cover_image">{{ "Ganti Foto Cover" if (birthday and birthday.cover_image) else "Pilih Foto Cover" }}</label>
+            <input id="cover_image" name="cover_image" type="file" accept=".jpg,.jpeg,.png,.webp,.gif" class="studio-input">
+            <p class="studio-field-hint">JPG, PNG, WebP (maks 10 MB). Klik "Atur Crop" untuk geser &amp; zoom bingkai.</p>
+          </div>
+
+          {% if birthday and birthday.cover_image %}
+          <label style="display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; color: #8E2C3D; cursor: pointer;">
+            <input id="remove_cover" name="remove_cover" type="checkbox" value="1">
+            <span>Hapus foto cover saat disimpan</span>
+          </label>
+          {% endif %}
+        </div>
+
+        <!-- Background Music + Segment Picker -->
+        <div class="studio-media-box">
+          <strong>Lagu Background (Opsional)</strong>
+          {% if birthday and birthday.music_file %}
+          <p id="music-preview-name" class="studio-field-hint">Lagu tersimpan: {{ birthday.music_file.split('/')[-1] }}</p>
+          <audio id="music-preview-player" class="studio-audio-player" controls preload="metadata" src="{{ media_url(birthday.music_file) }}"></audio>
+          {% else %}
+          <p id="music-preview-name" class="studio-field-hint">Belum ada lagu yang dipasang.</p>
+          <audio id="music-preview-player" class="studio-audio-player" controls preload="metadata" hidden></audio>
+          {% endif %}
+
+          <!-- Segment Picker (Non-destructive Start/End Loop) -->
+          <div
+            id="music-segment-box"
+            class="studio-segment-box"
+            {% if not (birthday and birthday.music_file) %}hidden{% endif %}
+          >
+            <div class="studio-segment-header">
+              <span>Bagian Lagu yang Diputar (Loop)</span>
+              <span id="music-duration-label" class="studio-field-hint">Durasi: --:--</span>
+            </div>
+
+            <div id="music-timeline" class="studio-audio-timeline" aria-hidden="true">
+              <div id="music-timeline-selection" class="studio-audio-selection"></div>
+              <div id="music-timeline-playhead" class="studio-audio-playhead"></div>
+            </div>
+
+            <input
+              id="music_start_sec"
+              name="music_start_sec"
+              type="hidden"
+              value="{{ form_values.get('music_start_sec', '') }}"
+            >
+            <input
+              id="music_end_sec"
+              name="music_end_sec"
+              type="hidden"
+              value="{{ form_values.get('music_end_sec', '') }}"
+            >
+
+            <div class="studio-segment-inputs">
+              <div class="studio-field">
+                <label for="music-start-display">Mulai (MM:SS)</label>
+                <input
+                  id="music-start-display"
+                  type="text"
+                  class="studio-input"
+                  placeholder="00:00"
+                  inputmode="numeric"
+                >
+              </div>
+              <div class="studio-field">
+                <label for="music-end-display">Selesai (MM:SS)</label>
+                <input
+                  id="music-end-display"
+                  type="text"
+                  class="studio-input"
+                  placeholder="Akhir lagu"
+                  inputmode="numeric"
+                >
+              </div>
+            </div>
+
+            <div class="studio-segment-actions">
+              <button id="music-set-start-btn" type="button" class="studio-btn studio-btn--soft studio-btn--xs">
+                Set Mulai (Posisi Ini)
+              </button>
+              <button id="music-set-end-btn" type="button" class="studio-btn studio-btn--soft studio-btn--xs">
+                Set Selesai (Posisi Ini)
+              </button>
+              <button id="music-test-segment-btn" type="button" class="studio-btn studio-btn--xs">
+                Tes Bagian Ini
+              </button>
+              <button id="music-reset-segment-btn" type="button" class="studio-btn studio-btn--soft studio-btn--xs">
+                Reset Penuh
+              </button>
+            </div>
+            <p class="studio-field-hint">
+              Putar lagu di atas, jeda atau langsung klik "Set Mulai" &amp; "Set Selesai" saat reff, lalu tekan "Tes Bagian Ini".
+            </p>
+          </div>
+
+          <div class="studio-field">
+            <label for="music_file">{{ "Ganti Lagu" if (birthday and birthday.music_file) else "Pilih File Lagu" }}</label>
+            <input id="music_file" name="music_file" type="file" accept=".mp3,.wav,.ogg,.m4a" class="studio-input">
+            <p class="studio-field-hint">MP3, WAV, OGG, M4A (maks 20 MB).</p>
+          </div>
+
+          {% if birthday and birthday.music_file %}
+          <label style="display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; color: #8E2C3D; cursor: pointer;">
+            <input id="remove_music" name="remove_music" type="checkbox" value="1">
+            <span>Hapus lagu saat disimpan</span>
+          </label>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Galeri Kenangan -->
+    <section class="studio-panel">
+      <h2 class="studio-panel-title">4. Galeri Kenangan (Polaroid)</h2>
+      <p class="studio-panel-desc">Atur urutan foto dengan tombol panah, ubah caption, atau unggah beberapa foto baru sekaligus.</p>
+
+      {% if birthday and birthday.photos %}
+      <div id="existing-photo-list" class="studio-photo-list">
+        {% for photo in birthday.photos %}
+        <div class="studio-photo-item">
+          <input type="hidden" name="existing_photo_id" value="{{ photo.id }}">
+          <input type="hidden" name="delete_photo_{{ photo.id }}" value="0" data-delete-input>
+          <input type="hidden" name="existing_crop_{{ photo.id }}" value="" data-crop-input>
+
+          <img
+            src="{{ media_url(photo.image_path) }}"
+            data-original-src="{{ media_url(photo.image_path) }}"
+            alt="{{ photo.caption or ('Foto ' ~ loop.index) }}"
+            class="studio-photo-thumb"
+            loading="lazy"
+          >
+
+          <div class="studio-photo-controls">
+            <div class="studio-photo-toolbar">
+              <span class="studio-photo-order-badge">Foto #{{ loop.index }}</span>
+              <div class="studio-photo-btns">
+                <button type="button" class="studio-icon-btn" data-move-up title="Geser naik" aria-label="Geser foto naik">
+                  &uarr;
+                </button>
+                <button type="button" class="studio-icon-btn" data-move-down title="Geser turun" aria-label="Geser foto turun">
+                  &darr;
+                </button>
+                <button
+                  type="button"
+                  class="studio-btn studio-btn--soft studio-btn--xs"
+                  data-open-crop="existing"
+                >
+                  Atur Crop
+                </button>
+                <button
+                  type="button"
+                  class="studio-btn studio-btn--danger studio-btn--xs"
+                  data-toggle-delete
+                >
+                  Hapus
+                </button>
+              </div>
+            </div>
+
+            <input
+              type="text"
+              name="existing_caption_{{ photo.id }}"
+              class="studio-input"
+              maxlength="255"
+              placeholder="Tulis caption manis untuk foto ini..."
+              value="{{ photo.caption or '' }}"
+            >
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <!-- Multi-photo Drag & Drop Uploader -->
+      <div id="photo-dropzone" class="studio-dropzone">
+        <input
+          id="new_photos"
+          name="new_photos"
+          type="file"
+          accept=".jpg,.jpeg,.png,.webp,.gif"
+          multiple
+        >
+        <i data-lucide="image-plus" class="dearly-icon" style="width: 28px; height: 28px; margin: 0 auto; color: var(--color-rose);" aria-hidden="true"></i>
+        <p class="studio-dropzone-title">Klik atau seret beberapa foto ke sini</p>
+        <p class="studio-dropzone-sub">Bisa pilih banyak foto sekaligus (JPG, PNG, WebP · maks 10 MB/foto)</p>
+      </div>
+
+      <div id="queued-photo-list" class="studio-queued-list"></div>
+    </section>
+
+    <!-- Sticky Submit Bar -->
+    <div class="studio-submit-bar">
+      <span class="studio-field-hint">Perubahan langsung tampil di link unik setelah disimpan.</span>
+      <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+        <a href="{{ url_for('studio.dashboard') }}" class="studio-btn studio-btn--soft">Batal</a>
+        <button id="studio-submit-btn" type="submit" class="dearly-btn">
+          <i data-lucide="save" class="dearly-icon" aria-hidden="true"></i>
+          <span>{{ "Simpan Perubahan" if mode == 'edit' else "Buat Halaman & Dapatkan Link" }}</span>
+        </button>
+      </div>
+    </div>
+  </form>
+</main>
+
+<!-- Interactive Polaroid (1:1) / Cover (4:5) Crop Modal -->
+<div
+  id="studio-crop-modal"
+  class="studio-crop-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-hidden="true"
+  aria-labelledby="crop-modal-title"
+>
+  <div class="studio-crop-dialog">
+    <div class="studio-crop-header">
+      <div>
+        <h3 id="crop-modal-title">Atur Crop Polaroid (1:1)</h3>
+        <p class="studio-field-hint">Geser foto dengan mouse/jari dan atur zoom agar pas di bingkai.</p>
+      </div>
+      <button id="crop-close-btn" type="button" class="studio-icon-btn" aria-label="Tutup modal crop">&times;</button>
+    </div>
+
+    <div id="crop-polaroid-shell" class="studio-crop-polaroid-shell">
+      <div id="crop-viewport" class="studio-crop-viewport">
+        <img id="crop-image" class="studio-crop-image" src="" alt="Preview crop" draggable="false">
+        <div class="studio-crop-grid" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div id="crop-polaroid-chin" class="studio-crop-polaroid-chin">Pratinjau Bingkai Polaroid</div>
+    </div>
+
+    <div class="studio-crop-zoom-row">
+      <label for="crop-zoom-slider">Zoom</label>
+      <input id="crop-zoom-slider" type="range" min="1" max="3" step="0.01" value="1">
+      <span id="crop-zoom-value">1.0&times;</span>
+    </div>
+
+    <div class="studio-crop-footer">
+      <button id="crop-reset-btn" type="button" class="studio-btn studio-btn--soft">Reset</button>
+      <div style="display: flex; gap: 0.55rem;">
+        <button id="crop-cancel-btn" type="button" class="studio-btn studio-btn--soft">Batal</button>
+        <button id="crop-apply-btn" type="button" class="studio-btn">Terapkan Crop</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/studio.js') }}" defer></script>
+{% endblock %}

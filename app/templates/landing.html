@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "macros/illustrations.html" import floral_sprig, floral_divider %}
+
+{% block title %}Dearly — A Little Gift for Someone Special{% endblock %}
+
+{% block content %}
+<main class="dearly-shell dearly-landing">
+  {{ floral_sprig("floral-ornament floral-ornament--tl") }}
+  {{ floral_sprig("floral-ornament floral-ornament--br") }}
+
+  <section class="dearly-card">
+    <div class="dearly-brand-mark" aria-hidden="true">
+      <i data-lucide="heart-handshake" class="dearly-icon"></i>
+    </div>
+    <p class="dearly-eyebrow">Dearly</p>
+    <h1 class="dearly-heading">A Little Gift for Someone Special.</h1>
+    {{ floral_divider() }}
+    <p class="dearly-lead">
+      Every birthday greeting on Dearly is private and crafted for one person.
+      If someone shared a personal surprise link with you, simply open that link to unwrap your gift.
+    </p>
+    <div class="dearly-card-footer">
+      No login required &middot; Opened exclusively via your personal link
+    </div>
+  </section>
+</main>
+{% endblock %}

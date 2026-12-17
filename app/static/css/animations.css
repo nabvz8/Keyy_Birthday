@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Dearly — Animations & Motion Helpers (Phase 3)
+   ========================================================================== */
+
+@keyframes dearly-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes dearly-candle-flicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1.2deg);
+    opacity: 0.96;
+  }
+  45% {
+    transform: scale(1.06, 0.94) rotate(1.6deg);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(0.97, 1.04) rotate(-0.8deg);
+    opacity: 0.94;
+  }
+}
+
+@keyframes dearly-glow-pulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes dearly-scroll-bob {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+@keyframes dearly-music-eq {
+  0%, 100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes dearly-particle-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--p-opacity, 0.45);
+  }
+  85% {
+    opacity: var(--p-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(var(--p-drift-x, 18px), -120px, 0) rotate(120deg);
+    opacity: 0;
+  }
+}
+
+.animate-float {
+  animation: dearly-float 4.2s ease-in-out infinite;
+}
+
+.scroll-indicator-icon {
+  animation: dearly-scroll-bob 2.2s ease-in-out infinite;
+}
+
+/* Envelope SVG Transform Origins */
+.envelope-flap {
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+
+.envelope-seal {
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.envelope-card {
+  will-change: transform, opacity;
+}
+
+/* Floating Ambient Hero Petals / Particles */
+.hero-particle {
+  position: absolute;
+  border-radius: 65% 35% 65% 35%;
+  pointer-events: none;
+  animation: dearly-particle-drift var(--p-duration, 10s) ease-in-out infinite;
+  animation-delay: var(--p-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.hero-particle--dot {
+  border-radius: 50%;
+}
+
+/* Candle Flame, Halo & Smoke States */
+.flame-glow {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: dearly-glow-pulse 2.4s ease-in-out infinite;
+}
+
+.candle-flame {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: dearly-candle-flicker 1.9s ease-in-out infinite;
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+
+.candle-flame--delay-1 {
+  animation-delay: 0.35s;
+}
+
+.candle-flame--delay-2 {
+  animation-delay: 0.7s;
+}
+
+.candle-smoke {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+/* Fallback CSS state if GSAP is unavailable */
+.is-blown .candle-flame,
+.is-blown .flame-glow {
+  animation: none;
+}
+
+.no-gsap .is-blown .candle-flame,
+.no-gsap .is-blown .flame-glow {
+  opacity: 0;
+  transform: scale(0.2);
+}
+
+.no-gsap .is-blown .candle-smoke {
+  opacity: 0.68;
+  transform: translateY(-10px);
+  transition: opacity 450ms ease, transform 750ms ease;
+}
+
+/* Music Bars Playing State */
+.music-toggle.is-playing .music-bars span {
+  transform-origin: bottom center;
+  animation: dearly-music-eq 0.9s ease-in-out infinite;
+}
+
+.music-toggle.is-playing .music-bars span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.music-toggle.is-playing .music-bars span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Respect User Reduced-Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float,
+  .scroll-indicator-icon,
+  .candle-flame,
+  .flame-glow,
+  .hero-particle,
+  .music-toggle.is-playing .music-bars span {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

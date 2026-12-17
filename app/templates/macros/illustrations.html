@@ -1,0 +1,173 @@
+{# Custom Romantic Minimalist inline SVG illustrations for Dearly #}
+
+{% macro floral_sprig(css_class="floral-ornament floral-ornament--tl") %}
+<svg class="{{ css_class }}" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M12 14 C 52 52, 86 94, 152 152" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M46 46 C 24 60, 22 86, 44 96 C 60 80, 62 60, 46 46 Z" fill="#F8E9EC" stroke="currentColor" stroke-width="1.2"/>
+  <path d="M74 78 C 100 62, 122 68, 124 88 C 104 98, 86 94, 74 78 Z" fill="#FFF9F5" stroke="currentColor" stroke-width="1.2"/>
+  <path d="M102 106 C 78 122, 76 146, 96 156 C 112 142, 114 122, 102 106 Z" fill="#F8E9EC" stroke="currentColor" stroke-width="1.2"/>
+  <path d="M126 128 C 150 116, 170 124, 170 142 C 152 150, 136 144, 126 128 Z" fill="#FFF9F5" stroke="currentColor" stroke-width="1.2"/>
+  <circle cx="158" cy="158" r="10" fill="#F8E9EC" stroke="#C58B98" stroke-width="1.2"/>
+  <circle cx="158" cy="158" r="4" fill="#E9C5CC"/>
+  <circle cx="28" cy="120" r="3" fill="#E9C5CC"/>
+  <circle cx="142" cy="86" r="2.5" fill="#E9C5CC"/>
+</svg>
+{% endmacro %}
+
+{% macro floral_divider() %}
+<div class="dearly-divider" aria-hidden="true">
+  <svg width="26" height="18" viewBox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M13 15 C 13 10, 8 6, 4 7 C 5 11, 9 14, 13 15 Z" fill="#F8E9EC" stroke="#C58B98" stroke-width="1.1"/>
+    <path d="M13 15 C 13 10, 18 6, 22 7 C 21 11, 17 14, 13 15 Z" fill="#F8E9EC" stroke="#C58B98" stroke-width="1.1"/>
+    <circle cx="13" cy="6.5" r="3.2" fill="#E9C5CC" stroke="#C58B98" stroke-width="1.1"/>
+  </svg>
+</div>
+{% endmacro %}
+
+{% macro envelope_svg(svg_id="opening-envelope", css_class="opening-envelope-svg", flap_id="opening-envelope-flap", seal_id="opening-wax-seal", card_id="opening-envelope-card") %}
+<svg id="{{ svg_id }}" class="{{ css_class }}" viewBox="0 0 260 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sealed digital envelope">
+  <defs>
+    <linearGradient id="{{ svg_id }}-body" x1="20" y1="54" x2="240" y2="188" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDFB"/>
+      <stop offset="100%" stop-color="#F8E9EC"/>
+    </linearGradient>
+    <linearGradient id="{{ svg_id }}-flap" x1="130" y1="54" x2="130" y2="134" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5DDE2"/>
+      <stop offset="100%" stop-color="#E9C5CC"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Back body -->
+  <rect x="20" y="54" width="220" height="134" rx="16" fill="#F4DFE4" stroke="#E2B9C2" stroke-width="1.4"/>
+
+  <!-- Peeking Letter Card (animated upwards in Phase 3) -->
+  <g id="{{ card_id }}" class="envelope-card">
+    <rect x="42" y="64" width="176" height="106" rx="10" fill="#FFF9F5" stroke="#E9C5CC" stroke-width="1.2"/>
+    <line x1="68" y1="88" x2="192" y2="88" stroke="#E9C5CC" stroke-width="2" stroke-linecap="round"/>
+    <line x1="82" y1="104" x2="178" y2="104" stroke="#E9C5CC" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+    <line x1="98" y1="120" x2="162" y2="120" stroke="#E9C5CC" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
+  </g>
+
+  <!-- Front Left & Right Folds -->
+  <path d="M22 64 L130 132 L238 64 L238 172 C238 180 232 186 224 186 L36 186 C28 186 22 180 22 172 Z" fill="url(#{{ svg_id }}-body)" stroke="#E2B9C2" stroke-width="1.3"/>
+  <path d="M24 182 L108 118 M236 182 L152 118" stroke="#E9C5CC" stroke-width="1.2" opacity="0.8"/>
+
+  <!-- Top Flap -->
+  <g id="{{ flap_id }}" class="envelope-flap">
+    <path d="M24 62 C25 57 30 54 36 54 L224 54 C230 54 235 57 236 62 L138 128 C133 131 127 131 122 128 Z" fill="url(#{{ svg_id }}-flap)" stroke="#D9AAB5" stroke-width="1.3"/>
+  </g>
+
+  <!-- Wax Seal -->
+  <g id="{{ seal_id }}" class="envelope-seal">
+    <circle cx="130" cy="122" r="20" fill="#C58B98"/>
+    <circle cx="130" cy="122" r="15.5" fill="none" stroke="#F8E9EC" stroke-width="1" stroke-dasharray="2 2" opacity="0.85"/>
+    <path d="M130 129.5 C130 129.5 121.5 124.2 121.5 119.2 C121.5 116.5 123.6 114.6 126.1 114.6 C127.8 114.6 129.2 115.6 130 117 C130.8 115.6 132.2 114.6 133.9 114.6 C136.4 114.6 138.5 116.5 138.5 119.2 C138.5 124.2 130 129.5 130 129.5 Z" fill="#FFF9F5"/>
+  </g>
+</svg>
+{% endmacro %}
+
+{% macro hero_cake_svg() %}
+<svg class="hero-cake-svg" viewBox="0 0 180 156" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minimalist birthday cake illustration">
+  <!-- Candle glow -->
+  <circle class="flame-glow" cx="90" cy="24" r="16" fill="#FCE5C8" opacity="0.65"/>
+  <!-- Flame -->
+  <g class="candle-flame">
+    <path d="M90 12 C95 20 96 27 90 31 C84 27 85 20 90 12 Z" fill="#F2B880"/>
+    <path d="M90 18 C92.5 22 93 26.5 90 29 C87 26.5 87.5 22 90 18 Z" fill="#FFF5DF"/>
+  </g>
+  <!-- Wick & Candle -->
+  <line x1="90" y1="30" x2="90" y2="35" stroke="#6D5158" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="85.5" y="35" width="9" height="27" rx="3" fill="#FFF9F5" stroke="#E9C5CC" stroke-width="1.2"/>
+  <path d="M86 43 L94 40 M86 51 L94 48 M86 58 L94 55" stroke="#E9C5CC" stroke-width="1.2"/>
+
+  <!-- Cake Body -->
+  <rect x="38" y="62" width="104" height="58" rx="14" fill="#F8E9EC" stroke="#E2B9C2" stroke-width="1.4"/>
+  <!-- Frosting Drip -->
+  <path d="M38 74 C38 67 44 62 52 62 L128 62 C136 62 142 67 142 74 L142 82 C136 86 130 84 126 79 C121 86 113 88 107 80 C100 88 90 88 84 79 C77 88 68 86 63 80 C57 86 48 86 38 81 Z" fill="#FFF9F5" stroke="#E9C5CC" stroke-width="1.2"/>
+  <!-- Rose Pearl Accents -->
+  <circle cx="58" cy="100" r="3.2" fill="#C58B98"/>
+  <circle cx="74" cy="104" r="2.8" fill="#E9C5CC"/>
+  <circle cx="90" cy="100" r="3.2" fill="#C58B98"/>
+  <circle cx="106" cy="104" r="2.8" fill="#E9C5CC"/>
+  <circle cx="122" cy="100" r="3.2" fill="#C58B98"/>
+
+  <!-- Ceramic Cake Stand -->
+  <path d="M24 122 C24 119 27 118 32 118 L148 118 C153 118 156 119 156 122 C156 126 150 128 144 128 L36 128 C30 128 24 126 24 122 Z" fill="#FFF9F5" stroke="#D9B0BA" stroke-width="1.3"/>
+  <path d="M80 128 L76 142 L104 142 L100 128 Z" fill="#F8E9EC" stroke="#D9B0BA" stroke-width="1.2"/>
+  <ellipse cx="90" cy="144" rx="26" ry="5" fill="#FFF9F5" stroke="#D9B0BA" stroke-width="1.2"/>
+</svg>
+{% endmacro %}
+
+{% macro wish_cake_svg() %}
+<svg id="wish-cake" class="wish-cake-svg" viewBox="0 0 280 245" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Birthday cake with three glowing candles">
+  <defs>
+    <radialGradient id="wish-flame-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDE3B9" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#FDE3B9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Three Candles: Left (102), Center (140), Right (178) -->
+  <!-- Left Candle -->
+  <g class="wish-candle" data-candle="1">
+    <circle class="flame-glow" cx="102" cy="36" r="18" fill="url(#wish-flame-halo)"/>
+    <path class="candle-smoke" d="M102 44 C98 34 106 26 101 16" stroke="#C58B98" stroke-width="1.5" stroke-linecap="round"/>
+    <g class="candle-flame">
+      <path d="M102 22 C108 31 108.5 39 102 43.5 C95.5 39 96 31 102 22 Z" fill="#F1B27A"/>
+      <path d="M102 29 C104.8 33.5 105 38.2 102 41 C99 38.2 99.2 33.5 102 29 Z" fill="#FFF7E6"/>
+    </g>
+    <line x1="102" y1="43" x2="102" y2="49" stroke="#6D5158" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="97" y="49" width="10" height="36" rx="3.5" fill="#FFF9F5" stroke="#E2B9C2" stroke-width="1.3"/>
+    <path d="M97.5 59 L106.5 55.5 M97.5 68 L106.5 64.5 M97.5 77 L106.5 73.5" stroke="#E9C5CC" stroke-width="1.3"/>
+  </g>
+
+  <!-- Center Candle (slightly taller) -->
+  <g class="wish-candle" data-candle="2">
+    <circle class="flame-glow" cx="140" cy="28" r="20" fill="url(#wish-flame-halo)"/>
+    <path class="candle-smoke" d="M140 37 C145 27 136 18 141 8" stroke="#C58B98" stroke-width="1.5" stroke-linecap="round"/>
+    <g class="candle-flame candle-flame--delay-1">
+      <path d="M140 13 C146.5 23 147 32 140 36.5 C133 32 133.5 23 140 13 Z" fill="#F1B27A"/>
+      <path d="M140 20.5 C143 25.5 143.2 31 140 34 C136.8 31 137 25.5 140 20.5 Z" fill="#FFF7E6"/>
+    </g>
+    <line x1="140" y1="36" x2="140" y2="42" stroke="#6D5158" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="134.5" y="42" width="11" height="43" rx="3.5" fill="#F8E9EC" stroke="#D9AAB5" stroke-width="1.3"/>
+    <path d="M135 53 L145 49.5 M135 63 L145 59.5 M135 73 L145 69.5" stroke="#C58B98" stroke-width="1.2" opacity="0.65"/>
+  </g>
+
+  <!-- Right Candle -->
+  <g class="wish-candle" data-candle="3">
+    <circle class="flame-glow" cx="178" cy="36" r="18" fill="url(#wish-flame-halo)"/>
+    <path class="candle-smoke" d="M178 44 C182 34 174 26 179 16" stroke="#C58B98" stroke-width="1.5" stroke-linecap="round"/>
+    <g class="candle-flame candle-flame--delay-2">
+      <path d="M178 22 C184 31 184.5 39 178 43.5 C171.5 39 172 31 178 22 Z" fill="#F1B27A"/>
+      <path d="M178 29 C180.8 33.5 181 38.2 178 41 C175 38.2 175.2 33.5 178 29 Z" fill="#FFF7E6"/>
+    </g>
+    <line x1="178" y1="43" x2="178" y2="49" stroke="#6D5158" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="173" y="49" width="10" height="36" rx="3.5" fill="#FFF9F5" stroke="#E2B9C2" stroke-width="1.3"/>
+    <path d="M173.5 59 L182.5 55.5 M173.5 68 L182.5 64.5 M173.5 77 L182.5 73.5" stroke="#E9C5CC" stroke-width="1.3"/>
+  </g>
+
+  <!-- Top Tier -->
+  <rect x="76" y="85" width="128" height="50" rx="14" fill="#F8E9EC" stroke="#E2B9C2" stroke-width="1.4"/>
+  <path d="M76 96 C76 89 82 85 90 85 L190 85 C198 85 204 89 204 96 L204 103 C196 108 189 105 184 100 C178 107 169 109 163 101 C156 108 146 108 140 100 C133 108 123 108 117 101 C111 109 101 107 95 100 C89 106 82 107 76 102 Z" fill="#FFF9F5" stroke="#E9C5CC" stroke-width="1.2"/>
+  <circle cx="104" cy="121" r="3.2" fill="#C58B98"/>
+  <circle cx="122" cy="124" r="2.6" fill="#E9C5CC"/>
+  <circle cx="140" cy="121" r="3.4" fill="#C58B98"/>
+  <circle cx="158" cy="124" r="2.6" fill="#E9C5CC"/>
+  <circle cx="176" cy="121" r="3.2" fill="#C58B98"/>
+
+  <!-- Bottom Tier -->
+  <rect x="46" y="135" width="188" height="62" rx="16" fill="#F4DDE2" stroke="#DDB1BC" stroke-width="1.4"/>
+  <path d="M46 147 C46 140 52 135 60 135 L220 135 C228 135 234 140 234 147 L234 155 C225 161 217 158 211 151 C204 160 194 162 186 153 C178 161 168 161 160 152 C152 161 142 161 134 152 C126 161 116 161 108 152 C100 162 89 160 82 152 C74 159 64 161 56 154 C52 157 48 157 46 155 Z" fill="#FFF9F5" stroke="#E9C5CC" stroke-width="1.2"/>
+  <!-- Garland Curve -->
+  <path d="M68 175 Q92 187 116 175 Q140 187 164 175 Q188 187 212 175" stroke="#C58B98" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.75"/>
+  <circle cx="92" cy="181" r="3" fill="#FFF9F5" stroke="#C58B98" stroke-width="1.1"/>
+  <circle cx="140" cy="181" r="3.5" fill="#FFF9F5" stroke="#C58B98" stroke-width="1.1"/>
+  <circle cx="188" cy="181" r="3" fill="#FFF9F5" stroke="#C58B98" stroke-width="1.1"/>
+
+  <!-- Cake Stand -->
+  <path d="M26 200 C26 197 30 195 36 195 L244 195 C250 195 254 197 254 200 C254 205 247 208 238 208 L42 208 C33 208 26 205 26 200 Z" fill="#FFF9F5" stroke="#D9B0BA" stroke-width="1.4"/>
+  <path d="M126 208 L120 227 L160 227 L154 208 Z" fill="#F8E9EC" stroke="#D9B0BA" stroke-width="1.3"/>
+  <ellipse cx="140" cy="230" rx="44" ry="7" fill="#FFF9F5" stroke="#D9B0BA" stroke-width="1.3"/>
+</svg>
+{% endmacro %}

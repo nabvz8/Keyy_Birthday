@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "macros/illustrations.html" import floral_sprig, floral_divider %}
+
+{% block title %}Gift Not Found — Dearly{% endblock %}
+
+{% block content %}
+<main class="dearly-shell dearly-error">
+  {{ floral_sprig("floral-ornament floral-ornament--tl") }}
+  {{ floral_sprig("floral-ornament floral-ornament--br") }}
+
+  <section class="dearly-card">
+    <div class="dearly-brand-mark" aria-hidden="true">
+      <i data-lucide="mail-question" class="dearly-icon"></i>
+    </div>
+    <p class="dearly-eyebrow">404</p>
+    <h1 class="dearly-subheading">This Little Gift Could Not Be Found</h1>
+    {{ floral_divider() }}
+    <p class="dearly-lead">
+      The personal link may be mistyped, expired, or no longer active.
+      Please double-check the link that was shared with you.
+    </p>
+    <a class="dearly-btn dearly-btn--soft" href="{{ url_for('birthday.landing') }}">
+      <i data-lucide="arrow-left" class="dearly-icon" aria-hidden="true"></i>
+      <span>Return to Dearly</span>
+    </a>
+  </section>
+</main>
+{% endblock %}

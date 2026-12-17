@@ -1,0 +1,52 @@
+{% from "macros/illustrations.html" import floral_sprig, hero_cake_svg %}
+
+<section id="birthday-hero" class="dearly-section dearly-hero" aria-label="Birthday Greeting">
+  {{ floral_sprig("floral-ornament floral-ornament--tr") }}
+  <div id="hero-particles" class="hero-particles" aria-hidden="true"></div>
+
+  <div class="dearly-container">
+    <div class="hero-layout{% if birthday.cover_image %} hero-layout--with-cover{% endif %}">
+      <div class="hero-copy">
+        {% if birthday.formatted_date %}
+        <p class="dearly-date-stamp">
+          <i data-lucide="calendar-heart" class="dearly-icon" aria-hidden="true"></i>
+          <span>{{ birthday.formatted_date }}</span>
+        </p>
+        {% endif %}
+
+        <p class="dearly-eyebrow">A Little Gift for You</p>
+        <h1 class="dearly-heading">{{ birthday.display_title }}</h1>
+
+        {% if birthday.greeting_message %}
+        <p class="dearly-lead">{{ birthday.greeting_message }}</p>
+        {% endif %}
+
+        {% if not birthday.cover_image %}
+        <div class="hero-cake-badge">
+          {{ hero_cake_svg() }}
+        </div>
+        {% endif %}
+      </div>
+
+      {% if birthday.cover_image %}
+      <div class="hero-visual-stack">
+        <figure class="hero-cover-frame">
+          <img
+            src="{{ media_url(birthday.cover_image) }}"
+            alt="Birthday portrait for {{ birthday.recipient_name }}"
+            loading="eager"
+          >
+        </figure>
+        <div class="hero-cake-badge">
+          {{ hero_cake_svg() }}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <a href="#memory-gallery" class="scroll-indicator" aria-label="Scroll down to Memory Gallery">
+      <span>Scroll gently</span>
+      <i data-lucide="chevron-down" class="dearly-icon scroll-indicator-icon" aria-hidden="true"></i>
+    </a>
+  </div>
+</section>

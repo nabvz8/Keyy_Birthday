@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Dearly — A Little Gift for You{% endblock %}
+
+{% block head_extra %}
+<meta name="robots" content="noindex, nofollow">
+{% endblock %}
+
+{% block body_attrs %}data-theme="{{ birthday.theme }}" class="birthday-page is-locked"{% endblock %}
+
+{% block content %}
+<div id="dearly-app" class="dearly-app" data-slug="{{ birthday.slug }}">
+  {% include "birthday/components/opening.html" %}
+
+  <main id="birthday-main" class="birthday-main" aria-hidden="true">
+    {% include "birthday/components/hero.html" %}
+    {% include "birthday/components/gallery.html" %}
+    {% include "birthday/components/letter.html" %}
+    {% include "birthday/components/wish.html" %}
+  </main>
+
+  <footer class="dearly-footer">
+    <p>Dearly &mdash; A Little Gift for Someone Special.</p>
+  </footer>
+
+  {% if birthday.music_file %}
+  <audio
+    id="bg-music"
+    preload="metadata"
+    loop
+    data-start-sec="{{ birthday.music_start_sec if birthday.music_start_sec is not none else '' }}"
+    data-end-sec="{{ birthday.music_end_sec if birthday.music_end_sec is not none else '' }}"
+  >
+    <source src="{{ media_url(birthday.music_file) }}">
+  </audio>
+  <button
+    id="music-toggle-btn"
+    type="button"
+    class="music-toggle"
+    aria-label="Toggle background music"
+    aria-pressed="false"
+  >
+    <span class="music-bars" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+    <i data-lucide="music" class="dearly-icon" aria-hidden="true"></i>
+    <span id="music-toggle-label" class="music-toggle-label">Play Music</span>
+  </button>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+<script src="{{ url_for('static', filename='js/opening.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/gallery.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/letter.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/cake.js') }}" defer></script>
+{% endblock %}

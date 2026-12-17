@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Database & local instance data
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Personal uploaded media (keep .gitkeep)
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+app/static/audio/*
+!app/static/audio/.gitkeep
+
+# Personal JSON birthday seeds (keep example)
+*.birthday.json
+my_birthday.json
+personal_data/
+
+# Testing & caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

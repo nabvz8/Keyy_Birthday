@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}Dearly Studio — Daftar Hadiah{% endblock %}
+
+{% block head_extra %}
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/studio.css') }}">
+{% endblock %}
+
+{% block body_attrs %}class="studio-body"{% endblock %}
+
+{% block content %}
+<header class="studio-topbar">
+  <div class="studio-topbar-inner">
+    <a href="{{ url_for('studio.dashboard') }}" class="studio-brand">
+      <span class="studio-brand-title">Dearly</span>
+      <span class="studio-brand-pill">Studio</span>
+    </a>
+    <div class="studio-topbar-actions">
+      <a href="{{ url_for('studio.create_page') }}" class="studio-btn">
+        <i data-lucide="plus" class="dearly-icon" aria-hidden="true"></i>
+        <span>Buat Hadiah Baru</span>
+      </a>
+      <form method="post" action="{{ url_for('studio.logout') }}" class="studio-inline-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="studio-btn studio-btn--soft">
+          <i data-lucide="log-out" class="dearly-icon" aria-hidden="true"></i>
+          <span>Keluar</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main class="studio-main">
+  <div class="studio-header">
+    <div>
+      <h1>Daftar Halaman Ulang Tahun</h1>
+      <p>Kelola teks ucapan, surat, tanggal, foto galeri, dan lagu background dari satu tempat.</p>
+    </div>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="studio-alerts">
+      {% for category, message in messages %}
+      <div class="studio-alert studio-alert--{{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% endwith %}
+
+  {% if birthdays %}
+  <div class="studio-list-grid">
+    {% for item in birthdays %}
+    {% set full_url = base_url ~ url_for('birthday.show_birthday', slug=item.slug) %}
+    <article class="studio-gift-card">
+      <div>
+        <div class="studio-gift-top">
+          {% if item.cover_image %}
+          <img
+            src="{{ media_url(item.cover_image) }}"
+            alt="Cover {{ item.recipient_name }}"
+            class="studio-gift-thumb"
+          >
+          {% else %}
+          <div class="studio-gift-thumb" aria-hidden="true">
+            <i data-lucide="gift" class="dearly-icon"></i>
+          </div>
+          {% endif %}
+
+          <div class="studio-gift-meta">
+            <h2>{{ item.recipient_name }}</h2>
+            <div class="studio-gift-sub">
+              {% if item.is_active %}
+              <span class="studio-badge studio-badge--active">Aktif</span>
+              {% else %}
+              <span class="studio-badge studio-badge--inactive">Nonaktif (404)</span>
+              {% endif %}
+              <span>{{ item.photos|length }} foto</span>
+              {% if item.birthday_date %}
+              <span>Tanggal: {{ item.birthday_date.isoformat() }}</span>
+              {% endif %}
+              {% if item.music_file %}
+              <span>Musik aktif</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-link-bar">
+          <span class="studio-link-text">{{ full_url }}</span>
+          <button
+            type="button"
+            class="studio-btn studio-btn--soft"
+            style="min-height: 32px; padding: 0.25rem 0.85rem; font-size: 0.8rem;"
+            data-copy-link="{{ full_url }}"
+          >
+            <span data-copy-label>Salin Link</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="studio-gift-actions">
+        <a href="{{ url_for('studio.edit_page', slug=item.slug) }}" class="studio-btn">
+          <i data-lucide="pencil" class="dearly-icon" aria-hidden="true"></i>
+          <span>Edit</span>
+        </a>
+        {% if item.is_active %}
+        <a href="{{ url_for('birthday.show_birthday', slug=item.slug) }}" target="_blank" rel="noopener" class="studio-btn studio-btn--soft">
+          <i data-lucide="external-link" class="dearly-icon" aria-hidden="true"></i>
+          <span>Preview</span>
+        </a>
+        {% endif %}
+        <form method="post" action="{{ url_for('studio.toggle_page', slug=item.slug) }}" class="studio-inline-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="studio-btn studio-btn--soft">
+            {{ "Nonaktifkan" if item.is_active else "Aktifkan" }}
+          </button>
+        </form>
+        <form
+          method="post"
+          action="{{ url_for('studio.delete_page', slug=item.slug) }}"
+          class="studio-inline-form"
+          data-confirm-delete="{{ item.recipient_name }}"
+        >
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="studio-btn studio-btn--danger">
+            <i data-lucide="trash-2" class="dearly-icon" aria-hidden="true"></i>
+            <span>Hapus</span>
+          </button>
+        </form>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <section class="studio-panel" style="text-align: center; padding: 3rem 1.5rem;">
+    <h2 class="studio-panel-title">Belum Ada Halaman Ulang Tahun</h2>
+    <p class="studio-panel-desc">Buat kejutan pertama Anda — unggah foto, tulis surat, dan dapatkan link unik dalam hitungan detik.</p>
+    <a href="{{ url_for('studio.create_page') }}" class="dearly-btn">
+      <i data-lucide="plus" class="dearly-icon" aria-hidden="true"></i>
+      <span>Buat Hadiah Pertama</span>
+    </a>
+  </section>
+  {% endif %}
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/studio.js') }}" defer></script>
+{% endblock %}

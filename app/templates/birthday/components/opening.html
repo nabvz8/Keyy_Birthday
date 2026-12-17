@@ -1,0 +1,28 @@
+{% from "macros/illustrations.html" import floral_sprig, envelope_svg %}
+
+<section id="opening-surprise" class="dearly-opening" aria-label="Opening Surprise">
+  {{ floral_sprig("floral-ornament floral-ornament--tl") }}
+  {{ floral_sprig("floral-ornament floral-ornament--br") }}
+
+  <div class="opening-stage">
+    <p class="dearly-eyebrow">Dearly</p>
+
+    <div id="opening-envelope-wrap" class="opening-envelope-wrap animate-float" role="button" tabindex="0" aria-label="Open your birthday envelope">
+      {{ envelope_svg(
+        svg_id="opening-envelope",
+        css_class="opening-envelope-svg",
+        flap_id="opening-envelope-flap",
+        seal_id="opening-wax-seal",
+        card_id="opening-envelope-card"
+      ) }}
+    </div>
+
+    <h1 class="opening-title">Hey, Someone Special!</h1>
+    <p class="opening-subtitle">I have something special for you.</p>
+
+    <button id="open-surprise-btn" type="button" class="dearly-btn">
+      <i data-lucide="sparkles" class="dearly-icon" aria-hidden="true"></i>
+      <span>Open Your Surprise</span>
+    </button>
+  </div>
+</section>
